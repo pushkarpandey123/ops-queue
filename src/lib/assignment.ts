@@ -68,7 +68,6 @@ export function runAssignmentOnState(
   const remainingByAgent = computeRemainingCapacities(agents, requests);
   const nextRequests = requests.map((r) => ({ ...r }));
 
-  // Already assigned requests are never modified (idempotency).
   const pending = nextRequests
     .filter((r) => r.assignedAgentId === null)
     .sort(compareRequestsForAssignment);
